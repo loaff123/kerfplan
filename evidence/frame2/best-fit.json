@@ -1,0 +1,152 @@
+{
+  "job": "V24-350-x2",
+  "bars": [
+    {
+      "stock": "R2",
+      "pieces": [
+        "post"
+      ],
+      "cuts": 1,
+      "tail_min_mm": "221.80",
+      "tail_max_mm": "222.20",
+      "keep": false
+    },
+    {
+      "stock": "R2",
+      "pieces": [
+        "post"
+      ],
+      "cuts": 1,
+      "tail_min_mm": "221.80",
+      "tail_max_mm": "222.20",
+      "keep": false
+    },
+    {
+      "stock": "R1",
+      "pieces": [
+        "post",
+        "cross"
+      ],
+      "cuts": 2,
+      "tail_min_mm": "28.60",
+      "tail_max_mm": "29.40",
+      "keep": false
+    },
+    {
+      "stock": "R1",
+      "pieces": [
+        "post",
+        "cross"
+      ],
+      "cuts": 2,
+      "tail_min_mm": "28.60",
+      "tail_max_mm": "29.40",
+      "keep": false
+    },
+    {
+      "stock": "S2",
+      "pieces": [
+        "post",
+        "post",
+        "post",
+        "brace"
+      ],
+      "cuts": 4,
+      "tail_min_mm": "52.20",
+      "tail_max_mm": "53.80",
+      "keep": false
+    },
+    {
+      "stock": "S2",
+      "pieces": [
+        "post",
+        "beam",
+        "beam",
+        "beam"
+      ],
+      "cuts": 4,
+      "tail_min_mm": "42.20",
+      "tail_max_mm": "43.80",
+      "keep": false
+    },
+    {
+      "stock": "S2",
+      "pieces": [
+        "beam",
+        "beam",
+        "beam",
+        "beam"
+      ],
+      "cuts": 4,
+      "tail_min_mm": "102.20",
+      "tail_max_mm": "103.80",
+      "keep": false
+    },
+    {
+      "stock": "S2",
+      "pieces": [
+        "beam",
+        "beam",
+        "beam",
+        "beam"
+      ],
+      "cuts": 4,
+      "tail_min_mm": "102.20",
+      "tail_max_mm": "103.80",
+      "keep": false
+    },
+    {
+      "stock": "S2",
+      "pieces": [
+        "beam",
+        "beam",
+        "beam",
+        "beam"
+      ],
+      "cuts": 4,
+      "tail_min_mm": "102.20",
+      "tail_max_mm": "103.80",
+      "keep": false
+    },
+    {
+      "stock": "S2",
+      "pieces": [
+        "beam",
+        "beam",
+        "beam",
+        "beam"
+      ],
+      "cuts": 4,
+      "tail_min_mm": "102.20",
+      "tail_max_mm": "103.80",
+      "keep": false
+    },
+    {
+      "stock": "S2",
+      "pieces": [
+        "beam",
+        "rail",
+        "rail",
+        "rail"
+      ],
+      "cuts": 4,
+      "tail_min_mm": "162.20",
+      "tail_max_mm": "163.80",
+      "keep": false
+    },
+    {
+      "stock": "S2",
+      "pieces": [
+        "rail",
+        "brace"
+      ],
+      "cuts": 2,
+      "tail_min_mm": "1198.60",
+      "tail_max_mm": "1199.40",
+      "keep": true
+    }
+  ],
+  "cents": 15200,
+  "lost_mm": "1341.40",
+  "cuts": 36
+}
