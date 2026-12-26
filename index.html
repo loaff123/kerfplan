@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KerfPlan · Cut layout explorer</title>
+<style>
+*{box-sizing:border-box}body{--ink:#152f31;--accent:#ab391e;--line:#cbd3cc;margin:auto;color:var(--ink);background:#f7f7ef;font:16px/1.5 system-ui,sans-serif;max-width:1180px;padding:0 4vw 36px}header,footer,.row,.legend,nav,.strip,.toggle{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding:20px 0;border-bottom:2px solid}nav{gap:22px}a,button{color:inherit;font-weight:600}button{font:inherit;font-weight:600;background:none;border:0;cursor:pointer;padding:7px 12px}button:hover,a:hover{color:var(--accent)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ed7859;outline-offset:3px}b{font-size:22px;letter-spacing:-1px}.mark{display:inline-block;width:36px;height:20px;transform:skew(-24deg);background:repeating-linear-gradient(to right,#da532c 0 8px,transparent 8px 12px);vertical-align:-2px;margin:0 10px 0 4px}
+main{margin:36px 0}h1{font:normal clamp(40px,5vw,69px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:12px 0 16px}p{max-width:75ch;margin:6px 0 20px}.mono,small,label,.legend,.stock,output,footer{font:13px/1.45 ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}small{letter-spacing:1.4px;color:var(--accent);font-weight:bold}.toggle{border:1px solid var(--ink);gap:0;flex-shrink:0}.toggle [aria-pressed=true]{color:white;background:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin:22px 0 30px;background:white}.metrics>div{padding:15px 20px;border-right:1px solid var(--line)}.metrics>div:last-child{border:none}.metrics strong{display:block;font:500 clamp(25px,3.2vw,40px)/1.4 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.metrics div:last-child strong{color:var(--accent)}.strip{gap:0;margin:14px 0}.stock{width:82px;flex:none}.tail{width:110px;text-align:right;font-size:14px;flex:none}.rail{background:repeating-linear-gradient(90deg,#dce1d9 0 1px,transparent 1px 16.6667%);width:100%;display:flex;height:46px;align-items:stretch;border-right:1px solid var(--line)}.rail span{display:flex;align-items:center;justify-content:center;font:bold 13px monospace;white-space:nowrap;overflow:hidden}.part{background:#185555;color:white;box-shadow:inset -1px 0 #f7f7ef}.back{background:repeating-linear-gradient(125deg,#c1e7d7 0 4px,#a1d5c0 4px 6px)}.loss{background:#df663f}.legend{justify-content:flex-start;flex-wrap:wrap;gap:16px}.legend i{display:inline-block;width:15px;height:13px;vertical-align:-2px;margin-right:6px}.panel{border-block:1px solid var(--line);margin:25px 0 16px;padding:16px 0}.panel p{font-size:14px;margin:12px 0 0}input{accent-color:var(--accent);flex:1;min-width:80px;cursor:pointer}output{font-weight:bold;font-size:18px}#lang{border:1px solid var(--line)}.note{color:#465d5c;font-size:14px}footer{flex-wrap:wrap}#chart{margin:22px 0}.bad{color:var(--accent);font-weight:bold}
+@media(max-width:670px){body{padding:0 16px 30px}header{padding:12px 0}main{margin:23px 0}nav,header,.row,.legend{gap:9px}nav,button{font-size:14px}.row{flex-wrap:wrap}.metrics{grid-template-columns:repeat(2,1fr);margin:14px 0 24px}.metrics>div{padding:10px 12px;border-bottom:1px solid var(--line)}.metrics>div:nth-child(even){border-right:0}.metrics>div:nth-child(3){border-bottom:0}.rail{height:35px}.rail span{font-size:10px}.strip{margin:12px 0;flex-wrap:wrap}.stock,.tail{width:50%;font-size:12px}.tail{order:1}.rail{order:2}.legend{font-size:11px}#chart{margin:12px 0}.panel label{width:100%}.panel button{padding:4px}output{font-size:15px}}
+</style>
+<header><b><i class="mark"></i>KerfPlan</b><nav><a href="https://github.com/loaff123/kerfplan">GitHub ↗</a><button id="lang">简体中文</button></nav></header>
+<main>
+<small>V24-350 &nbsp; / &nbsp; <span data-zh="型材下料">LINEAR STOCK</span></small>
+<h1 data-zh="同样 18 件，少用一根料。">18 parts. One less bar.</h1>
+<p data-zh="对比同一框架的两种排料方案。锯缝变宽时，有些余料会短到无法回收。">Compare two ways to cut the same frame. Widen the cut to see when a useful offcut becomes scrap.</p>
+<div class="row"><div class="toggle"><button id="opt" aria-pressed="true" data-zh="优化方案">Optimized</button><button id="greedy" aria-pressed="false" data-zh="贪心方案">Best fit</button></div><span class="mono" data-zh="成品 8,490 mm · 18 次切割">8,490 mm finished · 18 cuts</span></div>
+<div class="metrics" aria-live="polite">
+<div><span data-zh="用料根数">Bars used</span><strong id="count">–</strong></div>
+<div><span data-zh="模拟采购成本">Sample cost</span><strong id="cost">–</strong></div>
+<div><span data-zh="可回收 mm">Returned mm</span><strong id="keep">–</strong></div>
+<div><span data-zh="损耗 mm">Lost mm</span><strong id="lost">–</strong></div>
+</div>
+<div class="row"><div class="legend"><span><i class="part"></i><span data-zh="成品">Part</span></span><span><i class="back"></i><span data-zh="余料 ≥ 300 mm">Return ≥ 300 mm</span></span><span><i class="loss"></i><span data-zh="损耗">Loss</span></span></div><span class="mono" data-zh="右侧为剩余长度">Tail at right</span></div>
+<div id="chart"></div>
+<div class="panel"><div class="row"><label for="width" data-zh="每次切割的锯缝宽度">Kerf per cut</label>
+<input type="range" min="280" max="480" step="1" value="320" id="width">
+<output for="width" id="mm">3.20 mm</output><button id="reset" data-zh="重置">Reset</button></div><p id="hint"></p></div>
+<p class="note" data-zh="这里回放 Python 求解器按最大锯缝 3.20 mm 生成的方案。滑块实时重算固定布局，超过 3.20 mm 属于压力测试，不重新求解。每根料预留 5 mm 修边，尾料至少 15 mm。库存与价格为示例，实际加工前请独立核实。">These saved Python layouts were planned for a maximum kerf of 3.20 mm. The slider recalculates each fixed layout. Values above 3.20 mm stress-test it without reoptimizing. Each bar allows 5 mm trim and requires a 15 mm tail. Stock and prices are illustrative. Verify before fabrication.</p>
+</main>
+<footer><a href="results/frame/sheet.svg" data-zh="打印优化排料图 ↗">Print optimized layout ↗</a><a href="examples/frame.json" data-zh="查看输入 ↗">View input ↗</a><a href="https://github.com/loaff123/kerfplan#readme" data-zh="自行求解订单 ↗">Solve your own job ↗</a></footer>
+<script type="module">
+const el=id=>document.getElementById(id)
+let zh=false, best=true
+const read=async path=>{const r=await fetch(path);if(!r.ok)throw Error(path);return r.json()}
+const [job,optimal,greedy]=await Promise.all(['examples/frame.json','results/frame/plan.json','results/frame/best-fit.json'].map(read))
+const parts=Object.fromEntries(job.parts.map(p=>[p.id,p.mm]))
+const fmt=ticks=>(ticks/100).toFixed(2)
+function render(){
+ const plan=best?optimal:greedy, kerf=+el('width').value
+ const chart=el('chart')
+ chart.replaceChildren()
+ el('mm').value=fmt(kerf)+' mm'
+ el('opt').setAttribute('aria-pressed',String(best))
+ el('greedy').setAttribute('aria-pressed',String(!best))
+ let recovered=0,loss=0,changed=[],invalid=[]
+ plan.bars.forEach((bar,i)=>{
+   const s=job.stock.find(s=>s.id===bar.stock)
+   const row=document.createElement('div')
+   row.className='strip'
+   const label=document.createElement('div'),track=document.createElement('div'),tail=document.createElement('div')
+   label.className='stock'
+   label.textContent=s.id+' · '+s.mm
+   track.className='rail'
+   tail.className='tail mono'
+   let remaining=s.mm*100
+   function segment(len,kind,text=''){
+     const cell=document.createElement('span')
+     cell.className=kind
+     cell.style.width=len/3000+'%'
+     cell.textContent=text
+     track.append(cell)
+     remaining-=len
+   }
+   segment(s.trim_mm*100,'loss')
+   for(const p of bar.pieces){segment(parts[p]*100,'part',parts[p]);segment(kerf,'loss')}
+   const keep=remaining>=job.keep_mm*100
+   if(keep!==bar.keep)changed.push(i+1)
+   if(remaining<job.min_tail_mm*100)invalid.push(i+1)
+   loss+=s.trim_mm*100+bar.cuts*kerf+(keep?0:remaining)
+   if(keep)recovered+=remaining
+   tail.textContent=fmt(remaining)+' mm'
+   segment(remaining,keep?'back':'loss')
+   row.append(label,track,tail)
+   chart.append(row)
+ })
+ el('count').textContent=plan.bars.length
+ el('cost').textContent=(plan.cents/100).toFixed(2)
+ el('keep').textContent=fmt(recovered)
+ el('lost').textContent=fmt(loss)
+ const hint=el('hint')
+ hint.className=invalid.length?'bad':''
+ hint.textContent=invalid.length?(zh?'尾料不足 15 mm，方案不可用。':'Invalid layout. A tail falls below 15 mm.'):
+ changed.length?(zh?'以下原料的余料已短于 300 mm，计入损耗。编号 '+changed.join(', '):'Tails below 300 mm now count as scrap on bar '+changed.join(', ')+'.'):
+ (zh?'试试优化方案下的 4.16 和 4.17 mm，观察第 3 根料。':'Try 4.16 and 4.17 mm on the optimized layout. Watch the third bar.')
+}
+el('width').oninput=render
+el('opt').onclick=()=>{best=true;render()}
+el('greedy').onclick=()=>{best=false;render()}
+el('reset').onclick=()=>{best=true;el('width').value=320;render()}
+el('lang').onclick=()=>{
+ zh=!zh
+ document.documentElement.lang=zh?'zh-CN':'en'
+ document.querySelectorAll('[data-zh]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=zh?e.dataset.zh:e.dataset.en})
+ el('lang').textContent=zh?'English':'简体中文'
+ render()
+}
+render()
+</script>
+</html>
