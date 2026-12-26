@@ -1,5 +1,7 @@
 # KerfPlan • offline linear stock planning
 
+[Compare the two cutting layouts](https://loaff123.github.io/kerfplan/) · [在线对比两种排料方案](https://loaff123.github.io/kerfplan/)
+
 A small fabrication shop or maker with a rack of short returns and a choice of stock
 lengths needs a purchase list that still fits when the saw takes a slightly wider cut.
 KerfPlan optimizes a **single interchangeable profile**. It gives you one row per piece,
