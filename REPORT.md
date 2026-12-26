@@ -123,3 +123,11 @@ simulate screen sizes. Hardware phones and assistive technologies remain unteste
 Python is PSF licensed. Optional tools include NumPy and SciPy (BSD), HiGHS (MIT),
 Playwright (Apache-2.0) and Chromium (BSD and component licenses). No external
 packages, vendor media or fonts are bundled. No new distribution license is granted.
+
+The [published layouts](https://loaff123.github.io/kerfplan/) were checked on
+2026-12-27 AEDT against the same 11 public files, including both downloadable
+CSVs. A separate HTTP client initially failed to connect over IPv6. The live
+test now fetches each asset through the same Chromium session as the page.
+To compare this checkout with the current deployment, run
+`python -B tests/browser.py --live live-check`. A newer deployment can differ
+from a historical checkout. The default browser test stays on loopback.

@@ -97,8 +97,13 @@ def verify(browser, url, folder, width, height):
     for name in FILES:
         if name == '.nojekyll':
             continue
-        response = page.request.get(url+name)
-        assert response.ok and response.body() == (ROOT/name).read_bytes(), name
+        # Use the browser's connection and trust settings for same-origin assets.
+        payload = page.evaluate('''async name => {
+            const response = await fetch(name, {cache: "no-store"})
+            if (!response.ok) throw Error(name + " HTTP " + response.status)
+            return Array.from(new Uint8Array(await response.arrayBuffer()))
+        }''', name)
+        assert bytes(payload) == (ROOT/name).read_bytes(), name
     assert not errors, errors
     page.close()
     print('PASS', width, height, url, 'assets, keyboard, kerf, Chinese, downloads, console')
