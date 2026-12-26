@@ -1,0 +1,411 @@
+{
+  "tie": {
+    "job_in_ticks": {
+      "name": "tiny1",
+      "low": 0,
+      "high": 0,
+      "tail": 100,
+      "keep": 0,
+      "end": false,
+      "stock": [
+        {
+          "id": "s0",
+          "length": 2000,
+          "qty": 2,
+          "trim": 200,
+          "price": 0
+        },
+        {
+          "id": "s1",
+          "length": 1500,
+          "qty": 2,
+          "trim": 200,
+          "price": 100
+        }
+      ],
+      "parts": [
+        {
+          "id": "p0",
+          "length": 1000,
+          "qty": 2,
+          "trim": 0,
+          "price": 0
+        }
+      ]
+    },
+    "exact": {
+      "job": "tiny1",
+      "bars": [
+        {
+          "stock": "s0",
+          "pieces": [
+            "p0"
+          ],
+          "cuts": 1,
+          "tail_min_mm": "8.00",
+          "tail_max_mm": "8.00",
+          "keep": true
+        },
+        {
+          "stock": "s0",
+          "pieces": [
+            "p0"
+          ],
+          "cuts": 1,
+          "tail_min_mm": "8.00",
+          "tail_max_mm": "8.00",
+          "keep": true
+        }
+      ],
+      "cents": 0,
+      "lost_mm": "4.00",
+      "cuts": 2
+    },
+    "greedy": {
+      "job": "tiny1",
+      "bars": [
+        {
+          "stock": "s0",
+          "pieces": [
+            "p0"
+          ],
+          "cuts": 1,
+          "tail_min_mm": "8.00",
+          "tail_max_mm": "8.00",
+          "keep": true
+        },
+        {
+          "stock": "s0",
+          "pieces": [
+            "p0"
+          ],
+          "cuts": 1,
+          "tail_min_mm": "8.00",
+          "tail_max_mm": "8.00",
+          "keep": true
+        }
+      ],
+      "cents": 0,
+      "lost_mm": "4.00",
+      "cuts": 2
+    }
+  },
+  "other_gain": {
+    "job_in_ticks": {
+      "name": "tiny11",
+      "low": 0,
+      "high": 0,
+      "tail": 0,
+      "keep": 100,
+      "end": false,
+      "stock": [
+        {
+          "id": "s0",
+          "length": 900,
+          "qty": 2,
+          "trim": 200,
+          "price": 300
+        },
+        {
+          "id": "s1",
+          "length": 1300,
+          "qty": 2,
+          "trim": 0,
+          "price": 200
+        }
+      ],
+      "parts": [
+        {
+          "id": "p1",
+          "length": 700,
+          "qty": 1,
+          "trim": 0,
+          "price": 0
+        },
+        {
+          "id": "p2",
+          "length": 700,
+          "qty": 1,
+          "trim": 0,
+          "price": 0
+        },
+        {
+          "id": "p0",
+          "length": 200,
+          "qty": 2,
+          "trim": 0,
+          "price": 0
+        }
+      ]
+    },
+    "exact": {
+      "job": "tiny11",
+      "bars": [
+        {
+          "stock": "s1",
+          "pieces": [
+            "p1",
+            "p0"
+          ],
+          "cuts": 2,
+          "tail_min_mm": "4.00",
+          "tail_max_mm": "4.00",
+          "keep": true
+        },
+        {
+          "stock": "s1",
+          "pieces": [
+            "p2",
+            "p0"
+          ],
+          "cuts": 2,
+          "tail_min_mm": "4.00",
+          "tail_max_mm": "4.00",
+          "keep": true
+        }
+      ],
+      "cents": 400,
+      "lost_mm": "0.00",
+      "cuts": 4
+    },
+    "greedy": {
+      "job": "tiny11",
+      "bars": [
+        {
+          "stock": "s1",
+          "pieces": [
+            "p1",
+            "p0",
+            "p0"
+          ],
+          "cuts": 3,
+          "tail_min_mm": "2.00",
+          "tail_max_mm": "2.00",
+          "keep": true
+        },
+        {
+          "stock": "s1",
+          "pieces": [
+            "p2"
+          ],
+          "cuts": 1,
+          "tail_min_mm": "6.00",
+          "tail_max_mm": "6.00",
+          "keep": true
+        }
+      ],
+      "cents": 400,
+      "lost_mm": "0.00",
+      "cuts": 4
+    }
+  },
+  "lower_cost": {
+    "job_in_ticks": {
+      "name": "tiny19",
+      "low": 91,
+      "high": 100,
+      "tail": 300,
+      "keep": 100,
+      "end": false,
+      "stock": [
+        {
+          "id": "s0",
+          "length": 1700,
+          "qty": 2,
+          "trim": 100,
+          "price": 500
+        },
+        {
+          "id": "s1",
+          "length": 1200,
+          "qty": 2,
+          "trim": 100,
+          "price": 500
+        }
+      ],
+      "parts": [
+        {
+          "id": "p2",
+          "length": 600,
+          "qty": 1,
+          "trim": 0,
+          "price": 0
+        },
+        {
+          "id": "p0",
+          "length": 300,
+          "qty": 2,
+          "trim": 0,
+          "price": 0
+        },
+        {
+          "id": "p1",
+          "length": 300,
+          "qty": 2,
+          "trim": 0,
+          "price": 0
+        }
+      ]
+    },
+    "exact": {
+      "job": "tiny19",
+      "bars": [
+        {
+          "stock": "s0",
+          "pieces": [
+            "p2",
+            "p0"
+          ],
+          "cuts": 2,
+          "tail_min_mm": "5.00",
+          "tail_max_mm": "5.18",
+          "keep": true
+        },
+        {
+          "stock": "s0",
+          "pieces": [
+            "p0",
+            "p1",
+            "p1"
+          ],
+          "cuts": 3,
+          "tail_min_mm": "4.00",
+          "tail_max_mm": "4.27",
+          "keep": true
+        }
+      ],
+      "cents": 1000,
+      "lost_mm": "7.00",
+      "cuts": 5
+    },
+    "greedy": {
+      "job": "tiny19",
+      "bars": [
+        {
+          "stock": "s1",
+          "pieces": [
+            "p2"
+          ],
+          "cuts": 1,
+          "tail_min_mm": "4.00",
+          "tail_max_mm": "4.09",
+          "keep": true
+        },
+        {
+          "stock": "s1",
+          "pieces": [
+            "p0",
+            "p0"
+          ],
+          "cuts": 2,
+          "tail_min_mm": "3.00",
+          "tail_max_mm": "3.18",
+          "keep": true
+        },
+        {
+          "stock": "s0",
+          "pieces": [
+            "p1",
+            "p1"
+          ],
+          "cuts": 2,
+          "tail_min_mm": "8.00",
+          "tail_max_mm": "8.18",
+          "keep": true
+        }
+      ],
+      "cents": 1500,
+      "lost_mm": "8.00",
+      "cuts": 5
+    }
+  },
+  "greedy_failed": {
+    "job_in_ticks": {
+      "name": "tiny187",
+      "low": 200,
+      "high": 200,
+      "tail": 100,
+      "keep": 900,
+      "end": false,
+      "stock": [
+        {
+          "id": "s0",
+          "length": 1700,
+          "qty": 2,
+          "trim": 200,
+          "price": 600
+        },
+        {
+          "id": "s1",
+          "length": 2100,
+          "qty": 1,
+          "trim": 0,
+          "price": 100
+        }
+      ],
+      "parts": [
+        {
+          "id": "p1",
+          "length": 1100,
+          "qty": 1,
+          "trim": 0,
+          "price": 0
+        },
+        {
+          "id": "p0",
+          "length": 800,
+          "qty": 2,
+          "trim": 0,
+          "price": 0
+        },
+        {
+          "id": "p2",
+          "length": 800,
+          "qty": 1,
+          "trim": 0,
+          "price": 0
+        }
+      ]
+    },
+    "exact": {
+      "job": "tiny187",
+      "bars": [
+        {
+          "stock": "s0",
+          "pieces": [
+            "p1"
+          ],
+          "cuts": 1,
+          "tail_min_mm": "2.00",
+          "tail_max_mm": "2.00",
+          "keep": false
+        },
+        {
+          "stock": "s0",
+          "pieces": [
+            "p0"
+          ],
+          "cuts": 1,
+          "tail_min_mm": "5.00",
+          "tail_max_mm": "5.00",
+          "keep": false
+        },
+        {
+          "stock": "s1",
+          "pieces": [
+            "p0",
+            "p2"
+          ],
+          "cuts": 2,
+          "tail_min_mm": "1.00",
+          "tail_max_mm": "1.00",
+          "keep": false
+        }
+      ],
+      "cents": 1300,
+      "lost_mm": "20.00",
+      "cuts": 4
+    },
+    "greedy": null
+  }
+}

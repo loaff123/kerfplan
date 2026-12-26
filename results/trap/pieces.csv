@@ -1,0 +1,7 @@
+job,bar,stock,piece_no,part,length_mm,separation,remaining_min_mm,remaining_max_mm
+packing,1,bar,1,a,597.00,cut,410.00,411.00
+packing,1,bar,2,d,197.00,cut,210.00,212.00
+packing,1,bar,3,d,197.00,cut,10.00,13.00
+packing,2,bar,1,b,497.00,cut,510.00,511.00
+packing,2,bar,2,c,297.00,cut,210.00,212.00
+packing,2,bar,3,d,197.00,cut,10.00,13.00

@@ -1,0 +1,7 @@
+{
+ "job":"margin", "kerf_mm":["2.80","3.20"], "min_tail_mm":10, "keep_mm":150,
+ "allow_factory_end":false,
+ "stock":[{"id":"rack","mm":1016,"trim_mm":0,"qty":1,"cents":0},
+          {"id":"new","mm":1200,"trim_mm":0,"qty":1,"cents":1250}],
+ "parts":[{"id":"leg","mm":500,"qty":2}]
+}

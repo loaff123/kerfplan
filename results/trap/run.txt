@@ -1,0 +1,7 @@
+Best fit | 6000 cents | 3 bars | 6 cuts | 238.00 mm lost
+Optimal  | 4000 cents | 2 bars | 6 cuts | 38.00 mm lost
+Saved    | 2000 cents
+01  bar  a + d + d  | tail 10.00..13.00 mm
+02  bar  b + c + d  | tail 10.00..13.00 mm
+Kerf ceiling preserving tails and returns | 3.00 mm (bar 1)
+PASS | feasible and totals verified (optimality not checked)

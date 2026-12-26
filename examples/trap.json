@@ -1,0 +1,7 @@
+{
+ "job":"packing", "kerf_mm":[2,3], "min_tail_mm":10, "keep_mm":150,
+ "allow_factory_end":false,
+ "stock":[{"id":"bar","mm":1010,"trim_mm":0,"qty":3,"cents":2000}],
+ "parts":[{"id":"a","mm":597,"qty":1},{"id":"b","mm":497,"qty":1},
+          {"id":"c","mm":297,"qty":1},{"id":"d","mm":197,"qty":3}]
+}

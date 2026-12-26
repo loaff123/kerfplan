@@ -1,0 +1,10 @@
+Best fit | 7600 cents | 6 bars | 18 cuts | 654.60 mm lost
+Optimal  | 7280 cents | 5 bars | 18 cuts | 140.60 mm lost
+Saved    | 320 cents
+01  S3  post + post + beam + beam + beam + beam  | tail 35.80..38.20 mm
+02  S2  post + post + beam + cross  | tail 22.20..23.80 mm
+03  S3  beam + beam + beam + beam + rail + brace  | tail 305.80..308.20 mm  KEEP
+04  R1  beam  | tail 521.80..522.20 mm  KEEP
+05  R2  rail  | tail 301.80..302.20 mm  KEEP
+Kerf ceiling preserving tails and returns | 4.16 mm (bar 3)
+PASS | feasible and totals verified (optimality not checked)

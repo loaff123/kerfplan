@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="455" viewBox="0 0 1080 455" font-family="DejaVu Sans,Arial,sans-serif">
+<rect width="1080" height="455" fill="#fafbf8"/>
+<rect x="0.000" y="0" width="1080.000" height="152" fill="#102f34"/>
+<text x="42.00" y="41" font-size="14" fill="#83dfc4" font-weight="700" text-anchor="start">KERFPLAN     /     LINEAR STOCK     +     MM</text>
+<text x="42.00" y="94" font-size="36" fill="#ffffff" font-weight="700" text-anchor="start">margin</text>
+<text x="42.00" y="128" font-size="15" fill="#c5ddd9" font-weight="400" text-anchor="start">Kerf 2.80 to 3.20    /    minimum tail 10.00    /    keep from 150.00</text>
+<text x="714.00" y="58" font-size="13" fill="#83dfc4" font-weight="700" text-anchor="end">COST (CENTS)</text>
+<text x="714.00" y="97" font-size="24" fill="#ffffff" font-weight="700" text-anchor="end">1250</text>
+<text x="847.00" y="58" font-size="13" fill="#83dfc4" font-weight="700" text-anchor="end">CUTS</text>
+<text x="847.00" y="97" font-size="24" fill="#ffffff" font-weight="700" text-anchor="end">2</text>
+<text x="1038.00" y="58" font-size="13" fill="#83dfc4" font-weight="700" text-anchor="end">LOSS (MM)</text>
+<text x="1038.00" y="97" font-size="24" fill="#ffffff" font-weight="700" text-anchor="end">6.40</text>
+<text x="42.00" y="187" font-size="15" fill="#183337" font-weight="400" text-anchor="start">Maximum kerf shown   /   common scale   /   part numbers follow the list below each bar</text>
+<rect x="42.000" y="207" width="14.000" height="14" fill="#e7a54b"/>
+<text x="64.00" y="220" font-size="14" fill="#183337" font-weight="400" text-anchor="start">Trim + kerf</text>
+<rect x="218.000" y="207" width="14.000" height="14" fill="#b0e4d2"/>
+<text x="240.00" y="220" font-size="14" fill="#183337" font-weight="400" text-anchor="start">Keep</text>
+<rect x="350.000" y="207" width="14.000" height="14" fill="#d3dadd"/>
+<text x="372.00" y="220" font-size="14" fill="#183337" font-weight="400" text-anchor="start">Discard</text>
+<text x="1038.00" y="220" font-size="14" fill="#49676a" font-weight="400" text-anchor="end">Tail range in mm</text>
+<rect x="42.000" y="244" width="996.000" height="1" fill="#c8d2d2"/>
+<text x="42.00" y="275" font-size="18.076923076923077" fill="#183337" font-weight="700" text-anchor="start">01   /   new    1200.00 mm</text>
+<text x="530.00" y="275" font-size="15" fill="#183337" font-weight="400" text-anchor="middle">Trim 0.00   /   2 cuts</text>
+<text x="1038.00" y="275" font-size="15" fill="#186952" font-weight="700" text-anchor="end">KEEP   193.60 - 194.40</text>
+<rect x="42.000" y="292" width="996.000" height="42" fill="#e7a54b"/>
+<rect x="42.000" y="292" width="415.000" height="42" fill="#164d56"/>
+<text x="249.50" y="319" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<rect x="459.656" y="292" width="415.000" height="42" fill="#164d56"/>
+<text x="667.16" y="319" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<rect x="877.312" y="292" width="160.688" height="42" fill="#b0e4d2"/>
+<text x="42.00" y="361" font-size="14" fill="#183337" font-weight="400" text-anchor="start">1. leg 500   |   2. leg 500</text>
+<rect x="0.000" y="395" width="1080.000" height="60" fill="#e5eeeb"/>
+<text x="42.00" y="431" font-size="15" fill="#183337" font-weight="400" text-anchor="start">Planning sheet only. Check actual stock, allowances and machine limits before use.</text>
+</svg>

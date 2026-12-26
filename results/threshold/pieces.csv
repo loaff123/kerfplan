@@ -1,0 +1,3 @@
+job,bar,stock,piece_no,part,length_mm,separation,remaining_min_mm,remaining_max_mm
+margin,1,new,1,leg,500.00,cut,696.80,697.20
+margin,1,new,2,leg,500.00,cut,193.60,194.40

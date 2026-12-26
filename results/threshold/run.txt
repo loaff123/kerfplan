@@ -1,0 +1,6 @@
+Best fit | 1250 cents | 2 bars | 2 cuts | 6.40 mm lost
+Optimal  | 1250 cents | 1 bar | 2 cuts | 6.40 mm lost
+Saved    | 0 cents
+01  new  leg + leg  | tail 193.60..194.40 mm  KEEP
+Kerf ceiling preserving tails and returns | 25.00 mm (bar 1)
+PASS | feasible and totals verified (optimality not checked)

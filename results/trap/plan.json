@@ -1,0 +1,32 @@
+{
+  "job": "packing",
+  "bars": [
+    {
+      "stock": "bar",
+      "pieces": [
+        "a",
+        "d",
+        "d"
+      ],
+      "cuts": 3,
+      "tail_min_mm": "10.00",
+      "tail_max_mm": "13.00",
+      "keep": false
+    },
+    {
+      "stock": "bar",
+      "pieces": [
+        "b",
+        "c",
+        "d"
+      ],
+      "cuts": 3,
+      "tail_min_mm": "10.00",
+      "tail_max_mm": "13.00",
+      "keep": false
+    }
+  ],
+  "cents": 4000,
+  "lost_mm": "38.00",
+  "cuts": 6
+}

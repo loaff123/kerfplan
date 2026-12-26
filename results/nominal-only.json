@@ -1,0 +1,19 @@
+{
+  "job": "margin",
+  "bars": [
+    {
+      "stock": "rack",
+      "pieces": [
+        "leg",
+        "leg"
+      ],
+      "cuts": 2,
+      "tail_min_mm": "10.40",
+      "tail_max_mm": "10.40",
+      "keep": false
+    }
+  ],
+  "cents": 0,
+  "lost_mm": "16.00",
+  "cuts": 2
+}

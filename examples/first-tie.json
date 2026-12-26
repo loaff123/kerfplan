@@ -1,0 +1,71 @@
+{
+  "job": "V24-350",
+  "bars": [
+    {
+      "stock": "S3",
+      "pieces": [
+        "post",
+        "post",
+        "post",
+        "beam",
+        "beam",
+        "cross"
+      ],
+      "cuts": 6,
+      "tail_min_mm": "15.80",
+      "tail_max_mm": "18.20",
+      "keep": false
+    },
+    {
+      "stock": "S2",
+      "pieces": [
+        "post",
+        "beam",
+        "beam",
+        "beam"
+      ],
+      "cuts": 4,
+      "tail_min_mm": "42.20",
+      "tail_max_mm": "43.80",
+      "keep": false
+    },
+    {
+      "stock": "S3",
+      "pieces": [
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "rail",
+        "brace"
+      ],
+      "cuts": 6,
+      "tail_min_mm": "305.80",
+      "tail_max_mm": "308.20",
+      "keep": true
+    },
+    {
+      "stock": "R1",
+      "pieces": [
+        "beam"
+      ],
+      "cuts": 1,
+      "tail_min_mm": "521.80",
+      "tail_max_mm": "522.20",
+      "keep": true
+    },
+    {
+      "stock": "R2",
+      "pieces": [
+        "rail"
+      ],
+      "cuts": 1,
+      "tail_min_mm": "301.80",
+      "tail_max_mm": "302.20",
+      "keep": true
+    }
+  ],
+  "cents": 7280,
+  "lost_mm": "140.60",
+  "cuts": 18
+}
