@@ -1,2 +1,2 @@
-# No third-party runtime or test packages. Tested with CPython 3.12.16 (PSF license).
-# Reproduction runtime pin: python == 3.12.16
+# Standard library only. Tested with CPython 3.12.14 (PSF license).
+# Reproduction runtime pin: python == 3.12.14

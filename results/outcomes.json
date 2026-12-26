@@ -14,8 +14,8 @@
     ],
     "kerf_ceiling_mm": "4.16",
     "search": {
-      "steps": 454108,
-      "states": 12831,
+      "steps": 10063,
+      "states": 802,
       "patterns": 265
     },
     "first_ceiling_mm": "3.33"
@@ -36,8 +36,8 @@
     ],
     "kerf_ceiling_mm": "3.00",
     "search": {
-      "steps": 115,
-      "states": 17,
+      "steps": 51,
+      "states": 4,
       "patterns": 16
     }
   },
@@ -57,7 +57,7 @@
     ],
     "kerf_ceiling_mm": "25.00",
     "search": {
-      "steps": 20,
+      "steps": 17,
       "states": 5,
       "patterns": 3
     }

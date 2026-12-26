@@ -1,0 +1,101 @@
+{
+  "job": "label-test",
+  "kerf_mm": [
+    "2.80",
+    "3.20"
+  ],
+  "min_tail_mm": 15,
+  "keep_mm": 300,
+  "allow_factory_end": false,
+  "stock": [
+    {
+      "id": "S2",
+      "mm": 2000,
+      "trim_mm": 0,
+      "qty": 1,
+      "cents": 1900
+    }
+  ],
+  "parts": [
+    {
+      "id": "Part01",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part02",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part03",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part04",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part05",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part06",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part07",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part08",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part09",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part10",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part11",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part12",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part13",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part14",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part15",
+      "mm": 100,
+      "qty": 1
+    },
+    {
+      "id": "Part16",
+      "mm": 100,
+      "qty": 1
+    }
+  ]
+}

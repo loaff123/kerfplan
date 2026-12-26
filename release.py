@@ -5,7 +5,13 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 BASE = Path(__file__).resolve().parent
 FILES = """
-README.md ACCEPTANCE.md release.py verify.py kerfplan.py
+README.md ACCEPTANCE.md REPORT.md release.py verify.py kerfplan.py
+index.html .nojekyll benchmark.py dependencies/audit.lock
+tests/original.py tests/test_batch.py tests/browser.py tests/milp_audit.py
+examples/frame2.json examples/frame3.json examples/labels.json
+evidence/base/outcomes.json evidence/base/timing.json evidence/benchmark.json
+evidence/frame2/plan.json evidence/frame2/best-fit.json evidence/frame2/pieces.csv
+evidence/frame2/sheet.svg
 dependencies/.python-version dependencies/requirements.lock
 src/audit.py src/model.py src/plan.py src/solver.py src/ticket.py
 tests/oracle.py tests/test_core.py

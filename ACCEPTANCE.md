@@ -25,3 +25,19 @@ preserves both minimum tails and all flagged returns (integer ticks, factory-end
 excluded). Check this fifth component with the exhaustive oracle and retain the original
 frame plan to quantify the difference. The ceiling describes layout tolerance, not a
 recommended process setting.
+
+## Repeat orders · upgrade gates fixed before implementation
+
+Run the same job through 2738a06 and the new solver on a single CPU, three runs each,
+same default 40,000 patterns / 120,000 states / 3,000,000 steps, 45 seconds per solve.
+Report median time including preprocessing, plus peak process RSS separately.
+- Preserve the original frame plan, CSV and drawing byte for byte. Reduce its median
+  exact solve time. Best fit remains the speed and feasibility baseline.
+- Finish two kits (double every part and stock count) and 16 distinct labels of
+  100 mm on one untrimmed 2 m bar within caps. Audit all labels and material.
+  Report a larger three-kit stress test even if it fails. No time ratio on unknowns.
+- Repeat the original oracle and compare all five objectives or infeasibility on
+  at least 1,000 further seeded small jobs. Reject altered labels and sums, prove
+  the doubled cash floor independently and verify CLI exit 4 on a budget failure.
+- Check clean offline extraction, replay both viewports under /kerfplan/, keyboard,
+  language, console and downloaded data. No machine or actual purchase claims.

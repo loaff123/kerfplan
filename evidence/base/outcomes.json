@@ -1,0 +1,75 @@
+{
+  "frame": {
+    "exact": [
+      7280,
+      14060,
+      5,
+      18
+    ],
+    "best_fit": [
+      7600,
+      65460,
+      6,
+      18
+    ],
+    "kerf_ceiling_mm": "4.16",
+    "search": {
+      "steps": 454108,
+      "states": 12831,
+      "patterns": 265
+    },
+    "first_ceiling_mm": "3.33"
+  },
+  "tamper": "ERROR | bar 1: incorrect tail interval",
+  "trap": {
+    "exact": [
+      4000,
+      3800,
+      2,
+      6
+    ],
+    "best_fit": [
+      6000,
+      23800,
+      3,
+      6
+    ],
+    "kerf_ceiling_mm": "3.00",
+    "search": {
+      "steps": 115,
+      "states": 17,
+      "patterns": 16
+    }
+  },
+  "impossible": "Best fit | no placement found\nINFEASIBLE | no complete allocation under these constraints",
+  "threshold": {
+    "exact": [
+      1250,
+      640,
+      1,
+      2
+    ],
+    "best_fit": [
+      1250,
+      640,
+      2,
+      2
+    ],
+    "kerf_ceiling_mm": "25.00",
+    "search": {
+      "steps": 20,
+      "states": 5,
+      "patterns": 3
+    }
+  },
+  "nominal_failure": "ERROR | bar 1: residual below minimum at 3.20 mm kerf",
+  "oracle": {
+    "matched": 400,
+    "infeasible": 194,
+    "feasible": 206,
+    "tie": 175,
+    "other_gain": 22,
+    "lower_cost": 8,
+    "greedy_failed": 1
+  }
+}

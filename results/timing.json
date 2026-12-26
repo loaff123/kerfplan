@@ -1,18 +1,18 @@
 {
-  "python": "3.12.16",
+  "python": "3.12.14",
   "unit": "ms",
   "aggregation": "median",
   "scope": "solver only; excludes CLI and serialization",
   "frame": {
-    "exact_3": 816.7183,
-    "best_fit_31": 0.0497
+    "exact_3": 19.3878,
+    "best_fit_31": 0.0361
   },
   "trap": {
-    "exact_3": 0.2171,
-    "best_fit_31": 0.0098
+    "exact_3": 0.1504,
+    "best_fit_31": 0.0073
   },
   "threshold": {
-    "exact_3": 0.0531,
-    "best_fit_31": 0.0045
+    "exact_3": 0.0746,
+    "best_fit_31": 0.0034
   }
 }

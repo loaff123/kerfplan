@@ -1,0 +1,125 @@
+{
+  "job": "V24-350-x2",
+  "bars": [
+    {
+      "stock": "S3",
+      "pieces": [
+        "post",
+        "post",
+        "beam",
+        "beam",
+        "beam",
+        "beam"
+      ],
+      "cuts": 6,
+      "tail_min_mm": "35.80",
+      "tail_max_mm": "38.20",
+      "keep": false
+    },
+    {
+      "stock": "S3",
+      "pieces": [
+        "post",
+        "post",
+        "beam",
+        "beam",
+        "beam",
+        "beam"
+      ],
+      "cuts": 6,
+      "tail_min_mm": "35.80",
+      "tail_max_mm": "38.20",
+      "keep": false
+    },
+    {
+      "stock": "S3",
+      "pieces": [
+        "post",
+        "post",
+        "beam",
+        "beam",
+        "beam",
+        "beam"
+      ],
+      "cuts": 6,
+      "tail_min_mm": "35.80",
+      "tail_max_mm": "38.20",
+      "keep": false
+    },
+    {
+      "stock": "R1",
+      "pieces": [
+        "post",
+        "cross"
+      ],
+      "cuts": 2,
+      "tail_min_mm": "28.60",
+      "tail_max_mm": "29.40",
+      "keep": false
+    },
+    {
+      "stock": "R1",
+      "pieces": [
+        "post",
+        "cross"
+      ],
+      "cuts": 2,
+      "tail_min_mm": "28.60",
+      "tail_max_mm": "29.40",
+      "keep": false
+    },
+    {
+      "stock": "S3",
+      "pieces": [
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "rail",
+        "brace"
+      ],
+      "cuts": 6,
+      "tail_min_mm": "305.80",
+      "tail_max_mm": "308.20",
+      "keep": true
+    },
+    {
+      "stock": "S3",
+      "pieces": [
+        "beam",
+        "beam",
+        "beam",
+        "beam",
+        "rail",
+        "brace"
+      ],
+      "cuts": 6,
+      "tail_min_mm": "305.80",
+      "tail_max_mm": "308.20",
+      "keep": true
+    },
+    {
+      "stock": "R2",
+      "pieces": [
+        "rail"
+      ],
+      "cuts": 1,
+      "tail_min_mm": "301.80",
+      "tail_max_mm": "302.20",
+      "keep": true
+    },
+    {
+      "stock": "R2",
+      "pieces": [
+        "rail"
+      ],
+      "cuts": 1,
+      "tail_min_mm": "301.80",
+      "tail_max_mm": "302.20",
+      "keep": true
+    }
+  ],
+  "cents": 13450,
+  "lost_mm": "324.80",
+  "cuts": 36
+}

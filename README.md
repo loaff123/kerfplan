@@ -1,6 +1,6 @@
 # KerfPlan • offline linear stock planning
 
-[Compare the two cutting layouts](https://loaff123.github.io/kerfplan/) · [在线对比两种排料方案](https://loaff123.github.io/kerfplan/)
+[Compare one kit and two kits](https://loaff123.github.io/kerfplan/) · [在线对比单套与双套排料](https://loaff123.github.io/kerfplan/)
 
 A small fabrication shop or maker with a rack of short returns and a choice of stock
 lengths needs a purchase list that still fits when the saw takes a slightly wider cut.
@@ -10,7 +10,7 @@ installation, GPU, account or machine connection is involved.
 
 ## Run in the extracted KerfPlan directory
 
-Use CPython 3.12.16 (tested on Linux). On Windows, replace python with py -3.12 if needed.
+Use CPython 3.12.14 (tested on Linux). On Windows, replace python with py -3.12 if needed.
 
 ```console
 python kerfplan.py solve examples/frame.json --out my-cut
@@ -34,6 +34,22 @@ three offcuts of at least 305.80, 521.80 and 301.80 mm can return to inventory.
 Stock balance in mm: 9,760 = 8,490 finished + 1,129.40 returned + 140.60 lost.
 Loss includes trims, kerfs and non-returnable tails. Valuing returns as stock makes
 this distinct from simply adding all leftover lengths.
+
+## Should two orders share stock?
+
+Run `python kerfplan.py solve examples/frame2.json` or select **2 kits** in
+the [layout explorer](https://loaff123.github.io/kerfplan/). With the same
+36 pieces and double the original inventory, combining the cuts costs 13,450
+cents. Repeating the optimized single order twice costs 14,560. The cheaper
+plan loses 324.80 mm at maximum kerf, 43.60 mm more than separate orders.
+Best fit uses 12 bars and costs 15,200 cents.
+
+The original solver reached its step limit here. The new search finished in
+392 ms on one test CPU. [Measurements and the purchase bound](REPORT.md)
+include the 54-piece counterexample where both versions still stop early.
+The [CSV](evidence/frame2/pieces.csv) and [drawing](evidence/frame2/sheet.svg)
+are ready to inspect. The browser replays saved plans and recomputes tails.
+It does not solve arbitrary inputs.
 
 ## Edit a job
 
@@ -67,7 +83,10 @@ combinations. The fixed flush exception uses n−1 kerfs. Enumerate feasible per
 count vectors once. The state is a pair of remaining part and stock count tuples.
 Every cover contains a bar holding the first outstanding part. Move that bar first
 and recurse on the reduced state. This omits permutations without losing a cover.
-Memoization shares subproblems. A cached bit mask filters patterns that exceed demand.
+Memoization shares subproblems. Prefix bitsets filter patterns by demand, supply and remaining capacity.
+Equal lengths share one count until the final labels are restored. For small
+catalogues the solver tries paid quantities in price order. It checks every
+tie at the best price. See REPORT.md for the pruning argument.
 
 Minimize purchase cents, then irrecoverable loss at upper kerf, then bar count,
 then cuts. Among ties maximize the common kerf ceiling preserving all required tails
@@ -87,18 +106,18 @@ and the baseline specified before implementation. No vendor solver was benchmark
 
 | Fixture | Best fit → exact, cents | Observation |
 |---|---:|---|
-| frame | 7600 → 7280 | 265 patterns, 12,831 states. First tied layout tolerated 3.33 mm, final 4.16 mm. |
+| frame | 7600 → 7280 | 265 patterns, 802 states. First tied layout tolerated 3.33 mm, final 4.16 mm. |
 | trap | 6000 → 4000 | Greedy opens a third bar. Two suffice. |
 | threshold | 1250 → 1250 | No cash gain. Lower-kerf-only plan costs zero but leaves 9.60 mm against 10 required. |
 
-Frame solver median 816.72 ms over three runs vs 0.0497 ms for 31 best-fit runs,
+Frame solver median 19.39 ms over three runs vs 0.0361 ms for 31 best-fit runs,
 excluding I/O. These are single-host observations, not a universal speed ratio.
 The reference heuristic puts the longest remaining piece into the tightest open
 bar and otherwise opens the lowest-price feasible bar. Its speed is valuable.
 
-verify.py runs 13 tests, three CLI jobs, corrupted and infeasible cases and 400 seeded
+verify.py runs 22 tests, CLI exports, corrupted and infeasible cases and 1,600 seeded
 tiny jobs (seed 739162). A separate oracle enumerates assignments of individual pieces
-to physical bars. All five criteria and infeasibility matched. Of 206 feasible jobs,
+to physical bars. All five criteria and infeasibility matched. In the original 400 cases, of 206 feasible jobs,
 175 tied, 22 improved secondary criteria, eight cost less and one defeated greedy
 placement. The remaining 194 were infeasible. These distributions are synthetic.
 results/outcomes.json stores scores as [cents, lost ticks, bars, cuts].
@@ -115,12 +134,12 @@ Search is exponential. Internal limits are 40,000 patterns, 120,000 states and
 3 million metered steps. Limits may be hit well below input caps. No kerf calibration,
 stock undersize distribution, machine geometry, defects, bevels, batch cutting, labor
 costs or physical safety checks. Large sheets may require zoom. Check actual material
-and equipment constraints independently. The verification suite also passed on Windows with CPython 3.11.9. macOS is untested.
+and equipment constraints independently. The original suite passed on Windows with CPython 3.11.9. This update was tested on Linux only.
 
-All project code and diagrams are original. Python standard library only (PSF
+All project code and diagrams are original. The CLI and core checks use only the Python standard library (PSF
 license, not bundled). No third-party code, fonts, credentials or shop records
 are packaged. The application reads the named local files and creates new outputs.
-Run `python -B release.py` to build the offline CLI archive. For the interactive comparison, serve the project root with `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/. It replays two saved layouts and recalculates the tails at a chosen kerf. Use the CLI to optimize a new order.
+Run `python -B release.py` to build the offline archive. For the interactive comparison, serve the project root with `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/. It replays saved layouts for one or two kits and recalculates the tails at a chosen kerf. Use the CLI to optimize a new order.
 
 ---
 
@@ -144,6 +163,18 @@ python -B -I verify.py
 按 pieces.csv 核对每次切割后剩余长度。check 逐件复核可行性和总数。
 要验证最优性需重新运行 solve。全部离线，普通 CPU 可用。
 
+## 两套订单一起切，值得吗？
+
+运行 `python kerfplan.py solve examples/frame2.json`，或在[网页](https://loaff123.github.io/kerfplan/)选择“两套”。
+把订单和库存都翻倍，共 36 件。合并排料需 9 根，采购 13,450 分。分开优化两次需 10 根，
+采购 14,560 分。合并省下 1,110 分，但在 3.20 毫米锯缝下多损耗 43.60 毫米。
+这里假设分开排料时不跨订单调拨新产生的余料。贪心方案需 12 根，采购 15,200 分。
+
+同长零件合并搜索，求解后按原编号还原。小规模库存组合按采购成本从低到高验证，
+用每根料最多可容纳的件数和长度排除不可能的组合。原版在双套订单上耗尽步数，
+新版在同一台机器上的求解中位数约 392 毫秒。三套共 54 件时两个版本仍超限，
+不能断言最优。详见[验证报告](REPORT.md)、[双套清单](evidence/frame2/pieces.csv)及[排料图](evidence/frame2/sheet.svg)。
+
 ## 换成自己的订单
 
 复制 examples/frame.json 并修改。整数直接写毫米，小数加双引号，最多两位。
@@ -163,11 +194,11 @@ python -B -I verify.py
 最大锯缝下不可回收损耗由 654.60 降至 140.60 毫米。对比原先四项打平的方案，
 保住最短尾料及三段回库余料的锯缝上限从 3.33 升至 4.16 毫米。
 
-精确算法用时中位数约 817 毫秒，贪心约 0.05 毫秒。400 个随机小订单均与逐件穷举一致，
+单套精确算法用时中位数约 19 毫秒，贪心约 0.04 毫秒。1,600 个随机小订单均与逐件穷举一致，原有 400 例
 其中 194 个无解。206 个可行订单中，175 个打平，22 个只改善次要指标，8 个更便宜，
 另有 1 个贪心排不出。另测了篡改清单和只按最小锯缝排料的失败案例。
 
 最多各 16 种原料和零件，共 200 件。组合较多时可能提前达到计算上限。退出码 2 是输入或
 复核错误，3 是确认无解，4 是预算耗尽、最优性未知。仅支持直切，不含孔位、攻丝、斜切、
-夹具几何、材料缺陷及人工成本。Windows 上已用 Python 3.11.9 复核，未上机试切或实测 macOS。投产前须自行核实
-实物尺寸和设备条件。运行 `python -B release.py` 可生成离线命令行版压缩包。在仓库根目录启动 `python -m http.server 8000 --bind 127.0.0.1` 后，打开 http://127.0.0.1:8000/ 可交互对比两份实测布局。新订单请使用命令行求解。
+夹具几何、材料缺陷及人工成本。原版在 Windows 上用 Python 3.11.9 复核过，本次升级只在 Linux 验证，未上机试切。投产前须自行核实
+实物尺寸和设备条件。运行 `python -B release.py` 可生成离线压缩包。在仓库根目录启动 `python -m http.server 8000 --bind 127.0.0.1` 后，打开 http://127.0.0.1:8000/ 可交互对比单套和双套订单的排料。新订单请使用命令行求解。

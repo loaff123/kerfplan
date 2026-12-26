@@ -1,0 +1,211 @@
+{
+  "python": "3.12.14",
+  "kernel": "6.18.64",
+  "arch": "x86_64",
+  "base": "2738a06eee813b75ca14f59784d83b88f0212bbd",
+  "caps": {
+    "steps": 3000000,
+    "states": 120000,
+    "patterns": 40000
+  },
+  "frame": {
+    "original": {
+      "metrics": {
+        "steps": 454108,
+        "states": 12831,
+        "patterns": 265
+      },
+      "score": [
+        7280,
+        14060,
+        5,
+        18,
+        -416
+      ],
+      "median_ms": 608.946,
+      "samples_ms": [
+        701.7029,
+        590.9295,
+        608.946
+      ],
+      "peak_KiB": 22452
+    },
+    "current": {
+      "metrics": {
+        "steps": 10063,
+        "states": 802,
+        "patterns": 265
+      },
+      "score": [
+        7280,
+        14060,
+        5,
+        18,
+        -416
+      ],
+      "median_ms": 19.7897,
+      "samples_ms": [
+        19.7393,
+        19.7897,
+        19.8707
+      ],
+      "peak_KiB": 13696
+    },
+    "best_fit": {
+      "metrics": {},
+      "score": [
+        7600,
+        65460,
+        6,
+        18,
+        -500
+      ],
+      "median_ms": 0.0636,
+      "samples_ms": [
+        0.0636,
+        0.0623,
+        0.0647
+      ],
+      "peak_KiB": 13056
+    }
+  },
+  "frame2": {
+    "original": {
+      "unknown": "steps limit 3000000 exceeded; optimality unknown",
+      "median_ms": 5269.5729,
+      "samples_ms": [
+        4975.0462,
+        5269.5729,
+        5452.4208
+      ],
+      "peak_KiB": 70144
+    },
+    "current": {
+      "metrics": {
+        "steps": 273800,
+        "states": 11298,
+        "patterns": 469
+      },
+      "score": [
+        13450,
+        32480,
+        9,
+        36,
+        -416
+      ],
+      "median_ms": 392.2176,
+      "samples_ms": [
+        392.2176,
+        387.3483,
+        397.2753
+      ],
+      "peak_KiB": 19712
+    },
+    "best_fit": {
+      "metrics": {},
+      "score": [
+        15200,
+        134140,
+        12,
+        36,
+        -1000
+      ],
+      "median_ms": 0.1289,
+      "samples_ms": [
+        0.152,
+        0.1289,
+        0.1248
+      ],
+      "peak_KiB": 13056
+    }
+  },
+  "labels": {
+    "original": {
+      "unknown": "patterns limit 40000 exceeded; optimality unknown",
+      "median_ms": 106.1912,
+      "samples_ms": [
+        105.1431,
+        106.1912,
+        114.4532
+      ],
+      "peak_KiB": 28160
+    },
+    "current": {
+      "metrics": {
+        "steps": 37,
+        "states": 2,
+        "patterns": 16
+      },
+      "score": [
+        1900,
+        5120,
+        1,
+        16,
+        -625
+      ],
+      "median_ms": 0.1624,
+      "samples_ms": [
+        0.1596,
+        0.1624,
+        0.1949
+      ],
+      "peak_KiB": 13056
+    },
+    "best_fit": {
+      "metrics": {},
+      "score": [
+        1900,
+        5120,
+        1,
+        16,
+        -625
+      ],
+      "median_ms": 0.0332,
+      "samples_ms": [
+        0.0326,
+        0.0333,
+        0.0332
+      ],
+      "peak_KiB": 13056
+    }
+  },
+  "frame3": {
+    "original": {
+      "unknown": "steps limit 3000000 exceeded; optimality unknown",
+      "median_ms": 5381.7787,
+      "samples_ms": [
+        5362.4935,
+        5839.3283,
+        5381.7787
+      ],
+      "peak_KiB": 66916
+    },
+    "current": {
+      "unknown": "steps limit 3000000 exceeded; optimality unknown",
+      "median_ms": 4342.5775,
+      "samples_ms": [
+        4342.5775,
+        4357.6998,
+        4057.5005
+      ],
+      "peak_KiB": 46788
+    },
+    "best_fit": {
+      "metrics": {},
+      "score": [
+        22800,
+        215820,
+        18,
+        54,
+        -1000
+      ],
+      "median_ms": 0.2148,
+      "samples_ms": [
+        0.2722,
+        0.2148,
+        0.2064
+      ],
+      "peak_KiB": 13056
+    }
+  }
+}
